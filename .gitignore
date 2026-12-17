@@ -52,3 +52,8 @@ node_modules/
 /warm-manifest-v2-*.bin
 /blobs/
 /blobs-*/
+
+# Arnés de medición: config local y caché de Python.
+/bench/config.json
+/bench/plan.json
+__pycache__/

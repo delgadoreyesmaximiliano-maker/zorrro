@@ -1,0 +1,23 @@
+# Escena "ciudad": la cámara quieta en el centro de la ciudad, sin tocar nada.
+# Es la más repetible: sirve para FPS promedio, p99 y VRAM.
+#
+# Los tiempos cuentan desde que arranca el núcleo, CON la carga incluida.
+# Calíbralo una vez mirando la pantalla (README.md, "Calibrar una escena").
+#
+# Requisito: tu partida de prueba carga parada en el centro de la ciudad.
+#
+# Formato: <momento> <acción>
+#   momento: 12.5s (segundos desde el arranque) o f900 (frame 900)
+#   acción:  press <botón> [ms] | down <botón> | up <botón>
+#            stick <l|r> <x> <y>   (de -1 a 1; 0 0 lo suelta)
+#            trigger <l|r> <v>     (de 0 a 1; 0 lo suelta)
+#   botones: A B X Y MENU VIEW UP DOWN LEFT RIGHT LEFT_SHOULDER
+#            RIGHT_SHOULDER LEFT_STICK RIGHT_STICK
+#
+# Ejemplo para pasar la pantalla de inicio y cargar la última partida.
+# Quita el # cuando sepas los segundos exactos en tu PC (con el caché caliente):
+# 45s press A
+# 55s press A
+#
+# Después, nada: la medición empieza en "espera_s" (config.json) y la cámara
+# queda quieta durante "segundos".

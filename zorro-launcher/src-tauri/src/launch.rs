@@ -4,7 +4,9 @@
 //! El contrato con el núcleo (heredado de VODKA 0.7.7):
 //! `<núcleo> run <exe del juego> --execute --console <series-s|series-x>
 //! [--card-budget <MB>]`, con las carpetas en `LARP_GAME_DIR`,
-//! `LARP_DATA_DIR`, `LARP_CACHE_DIR` y, si existe, `LARP_SHADER_REPLACE`.
+//! `LARP_DATA_DIR`, `LARP_CACHE_DIR` y, si existen junto al núcleo,
+//! `LARP_SHADER_REPLACE` y las carpetas de runtimes (DLSS, FSR, XeSS,
+//! Streamline), que el núcleo no busca por su cuenta.
 
 use crate::settings::Settings;
 use anyhow::{Context, Result, ensure};
@@ -22,6 +24,23 @@ use std::{
 
 /// Logs de sesión que se conservan; los más antiguos se borran.
 const KEEP_LOGS: usize = 10;
+
+/// Runtimes que el núcleo no busca solo: variable, carpeta junto al núcleo y
+/// archivo que confirma que está instalado (`None`: basta la carpeta).
+const RUNTIMES: [(&str, &str, Option<&str>); 4] = [
+    ("LARP_DLSS_PATH", "dlss", Some("nvngx_dlss.dll")),
+    (
+        "LARP_FSR_PATH",
+        "fsr",
+        Some("amd_fidelityfx_loader_dx12.dll"),
+    ),
+    ("LARP_XESS_PATH", "xess", None),
+    (
+        "LARP_STREAMLINE_DIR",
+        "streamline",
+        Some("sl.interposer.dll"),
+    ),
+];
 
 /// Carpetas propias de Zorro. Nunca las de VODKA ni las del juego.
 #[derive(Clone, Debug)]
@@ -64,6 +83,12 @@ pub fn plan(s: &Settings, dirs: &Dirs) -> Result<Plan> {
     let shaders = core_dir.join("shader-replace");
     if shaders.is_dir() {
         env.push(("LARP_SHADER_REPLACE", shaders.into_os_string()));
+    }
+    for (var, sub, marker) in RUNTIMES {
+        let dir = core_dir.join(sub);
+        if dir.is_dir() && marker.is_none_or(|m| dir.join(m).is_file()) {
+            env.push((var, dir.into_os_string()));
+        }
     }
     Ok(Plan {
         program: s.core_exe.clone(),
@@ -335,6 +360,28 @@ mod tests {
                 .iter()
                 .any(|a| a == "--card-budget")
         );
+    }
+
+    #[test]
+    fn runtimes_beside_the_core_are_passed_when_installed() {
+        let (dir, s, dirs) = setup();
+        let core = dir.path().join("core");
+        fs::create_dir(core.join("dlss")).unwrap();
+        fs::write(core.join("dlss/nvngx_dlss.dll"), b"").unwrap();
+        fs::create_dir(core.join("streamline")).unwrap(); // sin sl.interposer.dll
+        fs::create_dir(core.join("xess")).unwrap();
+        let p = plan(&s, &dirs).unwrap();
+        let get = |k: &str| p.env.iter().find(|(n, _)| *n == k).map(|(_, v)| v.clone());
+        assert_eq!(
+            get("LARP_DLSS_PATH"),
+            Some(core.join("dlss").into_os_string())
+        );
+        assert_eq!(
+            get("LARP_XESS_PATH"),
+            Some(core.join("xess").into_os_string())
+        );
+        assert_eq!(get("LARP_STREAMLINE_DIR"), None);
+        assert_eq!(get("LARP_FSR_PATH"), None);
     }
 
     #[test]

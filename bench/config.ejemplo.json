@@ -1,0 +1,27 @@
+{
+  "_ayuda": "Copia este archivo como config.json y cambia las rutas. Los builds se comparan en orden: el primero es A y el segundo es B.",
+
+  "builds": {
+    "vodka": "C:\\Zorro\\builds\\vodka-0.7.7\\vodka.exe",
+    "zorro": "C:\\Zorro\\builds\\zorro-dev\\vodka.exe"
+  },
+  "juego": "D:\\Juego\\juego.exe",
+  "datos": "D:\\ZorroBench\\datos",
+  "trabajo": "D:\\ZorroBench",
+
+  "presentmon": "C:\\Herramientas\\PresentMon.exe",
+  "presentmon_args": [],
+  "nvidia_smi": "nvidia-smi",
+
+  "consola": "series-s",
+  "limite_vram_mb": null,
+  "entorno": {},
+
+  "repeticiones": 3,
+  "pausa_entre_corridas_s": 15,
+
+  "escenas": {
+    "ciudad-centro": { "guion": "escenas/ciudad-centro.txt", "espera_s": 120, "segundos": 60 },
+    "manejo-rapido": { "guion": "escenas/manejo-rapido.txt", "espera_s": 120, "segundos": 90 }
+  }
+}

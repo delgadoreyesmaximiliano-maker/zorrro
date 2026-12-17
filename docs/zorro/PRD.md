@@ -82,7 +82,7 @@ El runtime primero tiene que comportarse exactamente como VODKA; recién ahí se
 |---|---|---|---|
 | R1 | Compilar `zorro.exe` en la torre con la toolchain fijada (Rust 1.98.1, MSVC) | P0 | Build de release sin errores y tests de Rust en verde |
 | R2 | Paridad con VODKA 0.7.7 | P0 | Mismas escenas, mismos FPS dentro del ruido (corridas A/A) y sin diferencias visuales: capturas en fotogramas fijos comparadas con diff perceptual bajo un umbral fijado, más clips en movimiento revisados a mano |
-| R3 | Arnés de medición reproducible, basado en `scripts/virage` | P0 | Rutas fijas, 3 o más corridas por build, exporta CSV con p50/p95/p99, tirones por minuto y VRAM |
+| R3 | Arnés de medición reproducible en `bench/` (PresentMon, nvidia-smi y scripts de control; `scripts/virage` necesita una DLL privada) | P0 | Rutas fijas, 3 o más corridas por build, exporta CSV con p50/p95/p99, tirones por minuto y VRAM. *Listo para la primera sesión; falta probarlo en Windows con el juego.* |
 | R4 | Una mejora focalizada en un área elegida (tirones al manejar, VRAM o preparación de shaders) | P0 | Cumple su meta en la tabla de métricas, sin regresiones |
 | R5 | Tests de regresión para cada cambio en el traductor de shaders | P0 | Cada arreglo trae su test; el índice de `scripts/regressions.mjs` lo encuentra |
 | R6 | Caché de shaders estable entre versiones | P1 | La llave del caché es un hash del traductor, no la versión de la app. Cada release declara si invalida el caché; una actualización sin cambios en el traductor no recompila |
@@ -140,7 +140,7 @@ El riesgo bloqueante es no tener una copia legal del juego para medir: sin ella 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
 | No hay copia legal del juego para correr y medir | Bloquea R2 a R5 | Conseguir una copia propia antes de F2; mientras tanto avanzar F0 y la parte de F1 que no necesita el juego |
-| La torre tiene 16 GB de VRAM y no reproduce los problemas de 8 GB | Las mejoras de VRAM no se pueden probar bien | Buscar cómo limitar el presupuesto de VRAM o pedir pruebas a usuarios con 8 GB; la primera mejora no ataca VRAM |
+| La torre tiene 16 GB de VRAM y no reproduce los problemas de 8 GB | Las mejoras de VRAM no se pueden probar bien | Medir con `--card-budget 8192` (`limite_vram_mb` en el arnés), que limita el presupuesto pero no el ancho de banda; confirmar con usuarios de 8 GB. La primera mejora no ataca VRAM |
 | VODKA saca versiones muy seguido y el fork queda atrás | Conflictos al sincronizar | Cambios chicos y aislados; sincronizar con VODKA en cada release suya |
 | Curva de aprendizaje de Rust y D3D12 | Avance lento | Partir por el arnés de medición (Python y datos), que no toca el runtime |
 | Mediciones contaminadas, como las que VODKA registró | Conclusiones falsas | Reglas de la sección de métricas; repetir corridas A/A para conocer el ruido |
@@ -163,7 +163,7 @@ Cada fase termina en una puerta medible; ninguna fecha está fijada todavía. F1
 - [ ] ¿Hay una copia legal del juego disponible para medir?
 - [x] ¿Cuál es el usuario de GitHub para el repo y el updater? *`delgadoreyesmaximiliano-maker/zorrro`.*
 - [ ] ¿Qué área ataca la primera mejora? *Propuesta: tirones al manejar o preparación de shaders, que se pueden medir en la torre de 16 GB.*
-- [ ] ¿Cómo probar el caso de 8 GB con una tarjeta de 16 GB?
+- [x] ¿Cómo probar el caso de 8 GB con una tarjeta de 16 GB? *Con `--card-budget 8192` del núcleo (`limite_vram_mb` en el arnés). Es una aproximación: hay que confirmarla con alguien que tenga 8 GB.*
 - [ ] ¿Qué numeración usa Zorro? *Propuesta: no usar 0.8.0, que chocaría con una futura VODKA 0.8.0. Opciones: `0.7.7-zorro.1` o `Zorro 0.1.0 (basado en VODKA 0.7.7)`.*
 - [ ] ¿Se mantiene el mirror en Codeberg?
 - [ ] ¿Quién hace el ícono y la identidad visual?
