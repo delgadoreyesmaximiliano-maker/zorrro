@@ -1,3 +1,27 @@
+# Zorro
+
+Zorro es un fork de **[VODKA](https://github.com/skuza-oss/vodka) v0.7.7** (commit `6a4f304`, por skuza) que busca rendir mejor que VODKA en el mismo PC y en las mismas escenas. Parte de su código, no de cero, y pone la medición reproducible y los tests de shaders antes que las funciones nuevas.
+
+**Basado en VODKA.** Este repositorio no contiene archivos, código, assets, partidas ni cachés del juego. Necesitas tu propia copia legal.
+
+- Metas, requisitos y fases: [docs/zorro/PRD.md](docs/zorro/PRD.md)
+- Estado: en preparación. Todavía no hay releases de Zorro, y el código sigue siendo el de VODKA v0.7.7 sin cambios.
+
+## Créditos
+
+- **VODKA** (skuza y sus contribuidores), base directa de Zorro.
+- **larp / LarpCity**, base de VODKA.
+- **VIctory**, origen de toda la familia.
+- **vodka-rdna** y **sixmoon**: todo arreglo traído de ellos lleva crédito y enlace a su PR original.
+
+## Licencia
+
+GPL-3.0-or-later, igual que VODKA. Ver [LICENSE](LICENSE). Cada release binaria se publica junto con el código exacto con que se compiló.
+
+---
+
+> El resto de este documento es el README original de VODKA y todavía describe VODKA (nombres de archivos, instaladores, enlaces de comunidad). Se va a adaptar a medida que avance el rebranding (L1 a L4 del PRD).
+
 # VODKA
 
 **[💬 Join VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)** · **[☕ Support on Ko-fi](https://ko-fi.com/skuza)**
