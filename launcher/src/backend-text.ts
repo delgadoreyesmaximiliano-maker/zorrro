@@ -20,10 +20,10 @@ const formattedMessages: readonly [RegExp, string][] = [
   [/Only (\d+) GB free on the shader cache drive: keep at least 20 GB free\.$/, 'Only {0} GB free on the shader cache drive: keep at least 20 GB free.'],
   [/\b(\d+) GB free on the shader cache drive\.$/, '{0} GB free on the shader cache drive.'],
   [/^Fetching checksums for v([^\s]+)…$/, 'Fetching checksums for v{0}…'],
-  [/^Downloading VODKA v([^\s]+)…$/, 'Downloading VODKA v{0}…'],
-  [/^Installing VODKA v([^\s]+)…$/, 'Installing VODKA v{0}…'],
+  [/^Downloading Zorro v([^\s]+)…$/, 'Downloading Zorro v{0}…'],
+  [/^Installing Zorro v([^\s]+)…$/, 'Installing Zorro v{0}…'],
   // As `updater.rs` sends it: an ASCII hyphen and three dots.
-  [/^Installed v([^\s]+) - restarting VODKA\.\.\.$/, 'Updated to v{0} — restarting VODKA…'],
+  [/^Installed v([^\s]+) - restarting Zorro\.\.\.$/, 'Updated to v{0} — restarting Zorro…'],
   [/^Verifying (.+)$/, 'Verifying {0}'],
   [/^System managed, but only ([\d.]+) GB free on (.+?) — Windows needs ~20 GB free to grow the pagefile or the game can crash with os error 1455\.$/, "System managed, but only {0} GB free on {1} — Windows needs ~20 GB free to grow the pagefile or the game can crash with os error 1455."],
   [/^Custom and small \(up to (\d+) GB; commit limit ~(\d+) GB\)\. The game and shader compiler can crash with os error 1455 \/ 0xC0000409 when commit runs out\.$/, "Custom and small (up to {0} GB; commit limit ~{1} GB). The game and shader compiler can crash with os error 1455 / 0xC0000409 when commit runs out."],
@@ -42,7 +42,7 @@ const formattedMessages: readonly [RegExp, string][] = [
   [/^No story saves in (.+)$/, 'No story saves in {0}'],
   [/^Cannot replace (.+)\. The active saves must be a regular directory\.$/, 'Cannot replace {0}. The active saves must be a regular directory.'],
   [/^Imported (\d+) save files\./, 'Imported {0} save files.'],
-  [/ Your previous VODKA saves were kept in (.+)\.$/, ' Your previous VODKA saves were kept in {0}.'],
+  [/ Your previous Zorro saves were kept in (.+)\.$/, ' Your previous Zorro saves were kept in {0}.'],
 ]
 
 export function backendText(source: string): string {

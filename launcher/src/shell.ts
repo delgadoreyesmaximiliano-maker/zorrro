@@ -92,7 +92,7 @@ function getTopbarSubtitle(): string {
     case 'Mods':
       return t('Changes apply the next time you play.')
     case 'Saves':
-      return t('VODKA backs up your saves before every import or update.')
+      return t('Zorro backs up your saves before every import or update.')
     case 'Logs':
       return ''
   }
@@ -697,9 +697,9 @@ function mountShell(): void {
 
       <div class="shell">
         <aside class="rail" aria-label="${tx('Launcher navigation')}">
-          <div class="wordmark" data-tauri-drag-region aria-label="VODKA ${tx('by skuza')}">
-            <span class="wordmark-name" data-tauri-drag-region>VODKA</span>
-            <span class="wordmark-by" data-tauri-drag-region>${tx('by skuza')}</span>
+          <div class="wordmark" data-tauri-drag-region aria-label="Zorro ${tx('based on VODKA')}">
+            <span class="wordmark-name" data-tauri-drag-region>Zorro</span>
+            <span class="wordmark-by" data-tauri-drag-region>${tx('based on VODKA')}</span>
           </div>
           <nav class="rail-nav" role="tablist" aria-orientation="vertical" aria-label="${tx('Primary views')}">
             ${Object.entries(pages).map(

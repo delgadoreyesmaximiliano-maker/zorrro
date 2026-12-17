@@ -95,7 +95,7 @@ El launcher conserva todo lo de VODKA y suma una página de benchmark, que es do
 | ID | Requisito | Prioridad | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | L1 | Nombre, ventana y wordmark de Zorro, con "basado en VODKA" | P0 | Hecho | El launcher no muestra VODKA como marca propia |
-| L2 | Actualizaciones desde el repo de Zorro en GitHub y el mirror en Codeberg | P0 | En curso | Una release publicada en el repo de Zorro aparece como actualización |
+| L2 | Actualizaciones desde el repo de Zorro en GitHub y el mirror en Codeberg | P0 | En curso | Una release publicada en el repo de Zorro aparece como actualización. GitHub listo; el mirror de VODKA está desactivado hasta decidir lo de Codeberg |
 | L3 | Configuración separada de VODKA (`app.zorro.launcher`) | P0 | Hecho | Instalar Zorro no cambia la configuración de VODKA |
 | L4 | Ícono propio | P0 | Pendiente | Ningún ícono de VODKA en el paquete (un placeholder propio basta para cumplirlo) |
 | L5 | Página Benchmark: corre una ruta fija y muestra FPS, p99, tirones y VRAM | P1 | Pendiente | Exporta un CSV con el mismo formato del arnés R3 |
@@ -149,7 +149,7 @@ Cada fase termina en una puerta medible; ninguna fecha está fijada todavía. F1
 ## Preguntas abiertas
 
 - [ ] ¿Hay una copia legal del juego disponible para medir?
-- [ ] ¿Cuál es el usuario de GitHub para el repo y el updater?
+- [x] ¿Cuál es el usuario de GitHub para el repo y el updater? *`delgadoreyesmaximiliano-maker/zorrro`.*
 - [ ] ¿Qué área ataca la primera mejora? *Propuesta: tirones al manejar o preparación de shaders, que se pueden medir en la torre de 16 GB.*
 - [ ] ¿Cómo probar el caso de 8 GB con una tarjeta de 16 GB?
 - [ ] ¿Qué numeración usa Zorro? *Propuesta: no usar 0.8.0, que chocaría con una futura VODKA 0.8.0. Opciones: `0.7.7-zorro.1` o `Zorro 0.1.0 (basado en VODKA 0.7.7)`.*

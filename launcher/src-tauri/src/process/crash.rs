@@ -73,7 +73,7 @@ use Confidence::{Likely, Unknown};
 const LOGS: &str = "Open Logs and check the last error before the game closed.";
 const VERIFY: &str =
     "Check the selected game folder and verify the files against your original copy.";
-const UPDATE: &str = "Check for a VODKA update and try again.";
+const UPDATE: &str = "Check for a Zorro update and try again.";
 const REPORT: &str = "If it happens again, copy diagnostics and include them in a bug report.";
 const PROFILE: &str = "Try one session with the Series S profile.";
 const FRAME_GEN: &str = "Try playing with Frame Generation and Built-in MFG-Unlocker off.";
