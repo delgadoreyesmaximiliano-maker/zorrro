@@ -5,7 +5,8 @@ Zorro es un fork de **[VODKA](https://github.com/skuza-oss/vodka) v0.7.7** (comm
 **Basado en VODKA.** Este repositorio no contiene archivos, código, assets, partidas ni cachés del juego. Necesitas tu propia copia legal.
 
 - Metas, requisitos y fases: [docs/zorro/PRD.md](docs/zorro/PRD.md)
-- Estado: en preparación. Todavía no hay releases de Zorro, y el código sigue siendo el de VODKA v0.7.7 sin cambios.
+- Launcher propio, escrito desde cero: [zorro-launcher/](zorro-launcher/README.md)
+- Estado: en preparación. Todavía no hay releases de Zorro. El runtime sigue siendo el de VODKA v0.7.7 sin cambios; el launcher propio está en v0.1.0.
 
 ## Créditos
 

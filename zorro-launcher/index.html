@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zorro</title>
+  <link rel="stylesheet" href="/src/style.css" />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-name">Zorro</span>
+      <span class="brand-sub">launcher <span id="version"></span></span>
+    </div>
+    <div class="actions">
+      <span id="status" class="status" role="status"></span>
+      <button id="play" class="play" type="button" disabled>Jugar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <form id="settings" class="panel" novalidate>
+      <h2>Configuración</h2>
+
+      <div class="field">
+        <label for="coreExe">Núcleo</label>
+        <div class="row">
+          <input id="coreExe" name="coreExe" type="text" spellcheck="false" placeholder="C:\Zorro\vodka.exe" />
+          <button type="button" data-pick="coreExe">Elegir…</button>
+        </div>
+        <p class="error" data-error="coreExe"></p>
+      </div>
+
+      <div class="field">
+        <label for="gameExe">Juego</label>
+        <div class="row">
+          <input id="gameExe" name="gameExe" type="text" spellcheck="false" placeholder="El ejecutable de tu copia del juego" />
+          <button type="button" data-pick="gameExe">Elegir…</button>
+        </div>
+        <p class="error" data-error="gameExe"></p>
+      </div>
+
+      <div class="field">
+        <label for="console">Consola</label>
+        <select id="console" name="console">
+          <option value="series-s">Series S (menos exigente)</option>
+          <option value="series-x">Series X</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="cardBudgetMb">Límite de VRAM (MB, opcional)</label>
+        <input id="cardBudgetMb" name="cardBudgetMb" type="text" inputmode="numeric" placeholder="Sin límite" />
+        <p class="hint">Sirve para probar cómo anda en una tarjeta de 8 GB: escribe 8192.</p>
+        <p class="error" data-error="cardBudgetMb"></p>
+      </div>
+
+      <p class="saved" id="saved" aria-live="polite"></p>
+    </form>
+
+    <section class="panel log-panel" aria-label="Log del núcleo">
+      <div class="log-head">
+        <h2>Log</h2>
+        <span id="log-path" class="log-path"></span>
+      </div>
+      <pre id="log" class="log" tabindex="0"></pre>
+    </section>
+  </main>
+</body>
+</html>

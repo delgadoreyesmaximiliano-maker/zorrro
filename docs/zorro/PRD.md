@@ -8,7 +8,10 @@ Zorro es un fork de VODKA v0.7.7 (GPL-3.0) que busca rendir mejor que VODKA en e
 
 Lo que diferencia a Zorro es el método. Todos los ports del ecosistema cometen los mismos errores: miden con corridas contaminadas, rompen el caché de shaders y prueban poco en hardware distinto al del autor. Zorro pone la medición reproducible y los tests de shaders antes que las funciones nuevas.
 
-El producto tiene dos partes: el runtime (`zorro.exe`, la capa de compatibilidad) y el launcher (`zorro-launcher.exe`, la app en Tauri que configura, actualiza y arranca el juego).
+El producto tiene dos partes, con estrategias distintas (decisión del 17 dic 2026, opción B):
+
+- **Runtime** (`zorro.exe`, la capa de compatibilidad): parte del código de VODKA y se mejora por áreas, midiendo cada cambio.
+- **Launcher** (`zorro-launcher.exe`): propio, escrito desde cero en Tauri, sin código del launcher de VODKA. Vive en `zorro-launcher/`. El launcher heredado de VODKA (`launcher/`) queda solo como respaldo hasta que el propio lo reemplace.
 
 ## Contexto
 
@@ -90,22 +93,31 @@ El runtime primero tiene que comportarse exactamente como VODKA; recién ahí se
 
 ## Requisitos del launcher
 
-El launcher conserva todo lo de VODKA y suma una página de benchmark, que es donde Zorro muestra su ventaja con números.
+El launcher es propio y se escribe desde cero en `zorro-launcher/`. Se comunica con el núcleo solo por su línea de comandos y sus variables de entorno, que son un contrato estable:
+
+- `<núcleo> run <exe del juego> --execute --console <series-s|series-x> [--card-budget <MB>]`
+- `LARP_GAME_DIR`, `LARP_DATA_DIR`, `LARP_CACHE_DIR` y, si existe, `LARP_SHADER_REPLACE`.
+
+Lo que diferencia al launcher de Zorro es la medición (Benchmark) y el diagnóstico (logs con resumen), no la cantidad de opciones.
 
 | ID | Requisito | Prioridad | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| L1 | Nombre, ventana y wordmark de Zorro, con "basado en VODKA" | P0 | Hecho | El launcher no muestra VODKA como marca propia |
-| L2 | Actualizaciones desde el repo de Zorro en GitHub y el mirror en Codeberg | P0 | En curso | Una release publicada en el repo de Zorro aparece como actualización. GitHub listo; el mirror de VODKA está desactivado hasta decidir lo de Codeberg |
-| L3 | Configuración separada de VODKA (`app.zorro.launcher`) | P0 | Hecho | Instalar Zorro no cambia la configuración de VODKA |
-| L4 | Ícono propio | P0 | Pendiente | Ningún ícono de VODKA en el paquete (un placeholder propio basta para cumplirlo) |
+| L0 | Configurar núcleo, juego, consola y límite de VRAM; jugar y ver el log en vivo | P0 | Hecho (v0.1.0) | Rutas validadas antes de jugar; un log por sesión con la línea de comandos usada; se puede detener el juego |
+| L1 | Nombre, ventana y marca de Zorro | P0 | Hecho | Ningún texto ni ícono de VODKA como marca propia |
+| L2 | Actualizaciones desde el repo de Zorro en GitHub y el mirror en Codeberg | P0 | Pendiente | Una release publicada en el repo de Zorro aparece como actualización, verificada con SHA-256 |
+| L3 | Configuración separada de VODKA (`app.zorro.launcher`) | P0 | Hecho | Instalar Zorro no cambia la configuración, los datos ni el caché de VODKA |
+| L4 | Ícono propio | P0 | Provisorio | Ícono definitivo; hoy hay uno provisorio (Z blanca sobre naranjo) |
 | L5 | Página Benchmark: corre una ruta fija y muestra FPS, p99, tirones y VRAM | P1 | Pendiente | Exporta un CSV con el mismo formato del arnés R3 |
 | L6 | Botón "Enviar log" con el resumen de R8 | P1 | Pendiente | El usuario adjunta un solo archivo al reportar un bug |
 | L7 | Indicador del espacio que usa el caché de shaders, con botón para limpiarlo | P2 | Pendiente | Muestra GB usados y libera el caché viejo |
-| L8 | Revisar textos en español de Chile | P2 | Pendiente | Sin voseo ni términos argentinos |
+| L8 | Textos en español de Chile | P2 | Hecho en v0.1.0 | Sin voseo ni términos argentinos; otros idiomas después |
+| L9 | Preparar shaders antes de jugar (`prepare-shaders`) con progreso | P1 | Pendiente | El primer arranque no se queda pegado sin explicar qué hace |
+| L10 | Importar partidas de VODKA sin modificarlas | P1 | Pendiente | Copia, nunca mueve ni borra |
+| L11 | Reemplazar al launcher heredado en las releases | P1 | Pendiente | El paquete de release trae solo `zorro-launcher.exe` |
 
 ## Fuera de alcance
 
-- Reescribir la capa desde cero.
+- Reescribir el runtime desde cero. Se reemplaza por áreas, siempre midiendo. (El launcher sí es propio.)
 - Distribuir archivos del juego, o extraerlos de la consola o ayudar a hacerlo.
 - Funciones nuevas que no sean de rendimiento o estabilidad (nuevos escaladores, tienda de mods, partidas en la nube, ranking) mientras Zorro no le gane a VODKA en las métricas.
 - macOS, y GPUs sin mesh shaders ni Shader Model 6.6.

@@ -1,0 +1,22 @@
+[package]
+name = "zorro-launcher"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Launcher propio de Zorro"
+
+# Fuera del workspace del runtime: el launcher se compila por separado.
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+
+[dev-dependencies]
+tempfile = "3"

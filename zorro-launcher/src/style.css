@@ -1,0 +1,135 @@
+:root {
+  color-scheme: dark;
+  --bg: #121212;
+  --panel: #1b1b1b;
+  --line: #2c2c2c;
+  --text: #ececec;
+  --muted: #9a9a9a;
+  --accent: #ea6a1c;
+  --accent-hover: #ff7e2e;
+  --danger: #ff6b6b;
+  --ok: #7bd389;
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand-name { font-size: 22px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
+.brand-sub { color: var(--muted); }
+
+.actions { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.status { color: var(--muted); max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: #262626;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: #444; }
+button:disabled { opacity: 0.45; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, .log:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.play {
+  min-width: 120px;
+  padding: 9px 22px;
+  font-weight: 700;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a0d04;
+}
+.play:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.play.stop { background: #3a1f1f; border-color: var(--danger); color: var(--danger); }
+.play.stop:hover:not(:disabled) { background: #4a2626; border-color: var(--danger); }
+
+.layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 20px 20px;
+}
+
+.panel {
+  min-height: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+h2 { margin: 0 0 14px; font-size: 15px; font-weight: 600; }
+
+.field { margin-bottom: 16px; }
+.field label { display: block; margin-bottom: 6px; color: var(--muted); }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; min-width: 0; }
+
+input, select {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: #141414;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+input[aria-invalid="true"] { border-color: var(--danger); }
+
+.hint { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; }
+.error { margin: 6px 0 0; color: var(--danger); font-size: 12.5px; }
+.error:empty { display: none; }
+.saved { margin: 0; min-height: 1.4em; color: var(--ok); font-size: 12.5px; }
+
+.log-panel { display: flex; flex-direction: column; min-width: 0; }
+.log-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
+.log-path { min-width: 0; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.log {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  padding: 10px;
+  background: #0d0d0d;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 12.5px/1.5 Consolas, "Cascadia Mono", monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.log:empty::before { content: "Aquí aparece la salida del núcleo cuando juegas."; color: var(--muted); }
+.log .stderr { color: #f0b37e; }
+.log .zorro { color: var(--accent); }
+
+@media (max-width: 820px) {
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+}
+
+input::placeholder { color: #6b6b6b; }
